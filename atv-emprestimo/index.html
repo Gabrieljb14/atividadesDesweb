@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empréstimo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reset.css">
+</head>
+<body>
+    <main>
+        <section class="input">
+            <h2>Simulador de Empréstimo</h2>
+           <form action="#">
+            <p>
+                <label for="renda">
+                Renda Bruta Mensal (R$): 
+                </label>
+                <input type="text" id="renda" placeholder="Digite sua renda bruta">
+            </p>
+            </form>
+            <form action="#">
+            <p>
+                <label for="emprestimo">
+                Valor do Empréstimo Mensal (R$):
+                </label>
+                <input type="text" id="emprestimo" placeholder="Digite o valor do empréstimo">
+            </p>
+            </form>
+            <form action="#">
+            <p>
+                <label for="prazo">
+                Prazo do Empréstimo (meses):
+                </label>
+                <input type="text" id="prazo" placeholder="Digite o prazo em meses">
+            </p>
+            </form>
+            <button onclick="validar()">Validar</button>
+            <h3></h3>
+        </section>
+    </main>
+
+<script>
+    function validar() {
+
+        let renda = document.querySelector("#renda").value;
+        let emprestimo = document.querySelector("#emprestimo").value;
+        let prazo = document.querySelector("#prazo").value;
+
+        let prazoAno = Math.trunc(prazo/12);
+        if (prazoAno >= 1)
+            emprestimo += prazoAno * 0.02
+        let resultado = document.querySelector("h3")
+
+        let valor_parcela = emprestimo / prazo;
+        if (valor_parcela > renda * 0.3) {
+            resultado.innerHTML = "Há riscos em realizar esse empréstimo"
+        } else {
+            resultado.innerHTML = "O empréstimo está dentro de uma condição considerada adequada;"
+        }
+    }
+</script>
+
+</body>
+</html>
